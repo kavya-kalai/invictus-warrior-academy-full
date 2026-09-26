@@ -1,33 +1,37 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { MongoClient } from 'mongodb';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// ---- Permanent cloud storage (MongoDB Atlas) ----
+// Render's free web services do NOT keep local files between restarts —
+// that was the root cause of data disappearing/reverting before. This
+// module now stores everything in a real MongoDB Atlas database instead,
+// which persists forever regardless of server restarts or redeploys.
+//
+// Setup: create a free cluster at https://www.mongodb.com/cloud/atlas,
+// get its connection string, and set it as the MONGODB_URI environment
+// variable on Render (Settings -> Environment). See README for the
+// full walkthrough.
 
-const DATA_DIR = path.join(__dirname, 'data');
-const DB_FILE = path.join(DATA_DIR, 'db.json');
-
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-}
+const MONGODB_URI = process.env.MONGODB_URI;
+const DB_NAME = 'invictus_warrior_academy';
+const COLLECTION_NAME = 'app_data';
+const DOC_ID = 'singleton'; // the whole app's data lives in ONE document
 
 const defaultData = {
   "settings": {
-    "academyName": "TAEKWONDO ACADEMY",
-    "logoUrl": "",
-    "heroTitle": "DISCIPLINE. DEDICATION. EXCELLENCE.",
-    "heroDescription": "Train with discipline, build confidence and develop the skills to achieve your goals through Taekwondo.",
+    "academyName": "INVICTUS WARRIOR TAEKWONDO ACADEMY",
+    "logoUrl": "/logo.png",
+    "heroTitle": "TEACHING AUTHENTIC TAEGEUK SPIRIT",
+    "heroDescription": "Train with discipline, build confidence and develop the skills to achieve your goals through Taekwondo, across our Bangalore and Pondicherry branches.",
     "heroBgImage": "https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1920&q=80",
-    "phone": "+91 98765 43210",
-    "whatsapp": "+91 98765 43210",
-    "email": "info@dtaekwondoacademy.com",
-    "address": "123 Martial Arts Boulevard, Sports Complex Road, Bengaluru, Karnataka 560001",
+    "phone": "+91 74486 52338",
+    "whatsapp": "+91 74486 52338",
+    "email": "invictuswarriortkd@gmail.com",
+    "address": "Invictus Warrior Taekwondo Academy, Bangalore & Pondicherry",
     "googleMapsUrl": "https://maps.google.com/?q=Bengaluru",
-    "instagram": "https://instagram.com/dtaekwondoacademy",
-    "facebook": "https://facebook.com/dtaekwondoacademy",
-    "youtube": "https://youtube.com/c/dtaekwondoacademy",
-    "footerDescription": "Empowering athletes and martial artists with physical strength, mental discipline, and championship-level Taekwondo training."
+    "instagram": "https://instagram.com/invictuswarriortkd",
+    "facebook": "https://facebook.com/invictuswarriortkd",
+    "youtube": "https://youtube.com/@invictuswarriortkd",
+    "footerDescription": "Empowering athletes and martial artists with physical strength, mental discipline, and championship-level Taekwondo training. Teaching Authentic Taegeuk Spirit."
   },
   "stats": {
     "yearsExperience": "10+",
@@ -37,10 +41,10 @@ const defaultData = {
   },
   "about": {
     "mainImage": "/uploads/1786420348761-538858573.jpeg",
-    "story": "Founded in 2016, Taekwondo Academy has established itself as a premier martial arts training center dedicated to excellence, discipline, and holistic athletic growth. Our academy has nurtured hundreds of state, national, and international competitors while fostering lifelong health and character in every student.",
+    "story": "Invictus Warrior Taekwondo Academy has established itself as a premier martial arts training center dedicated to excellence, discipline, and holistic athletic growth, training students across our Bangalore and Pondicherry branches.",
     "mission": "To provide world-class World Taekwondo (WT) training in a disciplined, safe, and motivating environment, transforming passionate learners into confident leaders and champions.",
-    "vision": "To become the nation's leading Taekwondo institution, inspiring athletic excellence and producing Olympic-level competitors.",
-    "philosophy": "We believe martial arts is more than physical combat—it is a path of self-discovery, respect, perseverance, and indomitable spirit.",
+    "vision": "To become a leading Taekwondo institution across Bangalore and Pondicherry, inspiring athletic excellence and producing championship-level competitors.",
+    "philosophy": "We believe martial arts is more than physical combat\u2014it is a path of self-discovery, respect, perseverance, and indomitable spirit.",
     "whyChooseUs": [
       "Certified Kukkiwon & WTF Master Coaches",
       "State-of-the-Art Training Facility & High-Density Mats",
@@ -78,7 +82,7 @@ const defaultData = {
       "days": "Mon, Wed, Fri",
       "time": "4:30 PM - 5:30 PM",
       "duration": "60 mins per session",
-      "fee": "₹1,000 / month"
+      "fee": "\u20b91,000 / month"
     },
     {
       "id": "p2",
@@ -89,7 +93,7 @@ const defaultData = {
       "days": "Tue, Thu, Sat",
       "time": "5:30 PM - 6:30 PM",
       "duration": "60 mins per session",
-      "fee": "₹1,200 / month"
+      "fee": "\u20b91,200 / month"
     },
     {
       "id": "p3",
@@ -100,7 +104,7 @@ const defaultData = {
       "days": "Mon to Fri",
       "time": "6:30 PM - 7:45 PM",
       "duration": "75 mins per session",
-      "fee": "₹1,500 / month"
+      "fee": "\u20b91,500 / month"
     },
     {
       "id": "p4",
@@ -111,7 +115,7 @@ const defaultData = {
       "days": "Daily & Weekends",
       "time": "6:00 AM - 8:00 AM",
       "duration": "120 mins per session",
-      "fee": "₹2,000 / month"
+      "fee": "\u20b92,000 / month"
     },
     {
       "id": "p5",
@@ -122,7 +126,7 @@ const defaultData = {
       "days": "Mon, Wed, Fri",
       "time": "7:45 PM - 8:45 PM",
       "duration": "60 mins per session",
-      "fee": "₹1,500 / month"
+      "fee": "\u20b91,500 / month"
     },
     {
       "id": "p6",
@@ -133,7 +137,7 @@ const defaultData = {
       "days": "Sat & Sun",
       "time": "8:00 AM - 9:30 AM",
       "duration": "90 mins per session",
-      "fee": "₹1,200 / month"
+      "fee": "\u20b91,200 / month"
     }
   ],
   "coaches": [
@@ -223,7 +227,7 @@ const defaultData = {
     },
     {
       "id": "a4",
-      "athleteName": "Taekwondo Academy Team",
+      "athleteName": "Invictus Warrior Team",
       "tournamentName": "District Martial Arts Trophy",
       "tournamentLevel": "District Championship",
       "year": "2025",
@@ -302,7 +306,7 @@ const defaultData = {
     {
       "id": "v1",
       "title": "Highlights: Karnataka State Taekwondo Championship 2026",
-      "description": "Watch Taekwondo Academy athletes dominate the state arena.",
+      "description": "Watch Invictus Warrior athletes dominate the state arena.",
       "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "category": "Tournaments",
       "isPublished": true
@@ -341,7 +345,7 @@ const defaultData = {
       "name": "Autumn Belt Examination & Promotion",
       "date": "2026-10-10",
       "time": "09:00 AM - 01:00 PM",
-      "location": "Taekwondo Academy Main Hall",
+      "location": "Invictus Warrior Main Hall",
       "description": "Official Kukkiwon curriculum promotion exam for White to Red belt students.",
       "posterUrl": "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=800&q=80",
       "isPublished": true
@@ -351,7 +355,7 @@ const defaultData = {
       "name": "National Sparring Camp & Masterclass",
       "date": "2026-11-20",
       "time": "07:00 AM - 05:00 PM",
-      "location": "Taekwondo Academy Conditioning Arena",
+      "location": "Invictus Warrior Conditioning Arena",
       "description": "Intensive 3-day conditioning and tactical combat seminar by international Grandmasters.",
       "posterUrl": "https://images.unsplash.com/photo-1517649763962-0c623266010b?auto=format&fit=crop&w=800&q=80",
       "isPublished": true
@@ -371,253 +375,46 @@ const defaultData = {
     {
       "id": "f1",
       "programName": "Kids Taekwondo",
-      "monthly": "₹1,000",
-      "quarterly": "₹2,700",
-      "yearly": "₹10,000",
-      "regFee": "₹500 (One-time)",
+      "monthly": "\u20b91,000",
+      "quarterly": "\u20b92,700",
+      "yearly": "\u20b910,000",
+      "regFee": "\u20b9500 (One-time)",
       "notes": "Excluding uniform"
     },
     {
       "id": "f2",
       "programName": "Beginners Course",
-      "monthly": "₹1,200",
-      "quarterly": "₹3,200",
-      "yearly": "₹12,000",
-      "regFee": "₹500 (One-time)",
+      "monthly": "\u20b91,200",
+      "quarterly": "\u20b93,200",
+      "yearly": "\u20b912,000",
+      "regFee": "\u20b9500 (One-time)",
       "notes": "Excluding uniform"
     },
     {
       "id": "f3",
       "programName": "Advanced Training",
-      "monthly": "₹1,500",
-      "quarterly": "₹4,000",
-      "yearly": "₹15,000",
-      "regFee": "₹500 (One-time)",
+      "monthly": "\u20b91,500",
+      "quarterly": "\u20b94,000",
+      "yearly": "\u20b915,000",
+      "regFee": "\u20b9500 (One-time)",
       "notes": "Excluding uniform"
     }
   ],
-  "enquiries": [
-    {
-      "id": "enq_1786556108114",
-      "status": "New",
-      "date": "2026-08-12",
-      "studentName": "rjvkjrv",
-      "age": "10",
-      "parentName": "",
-      "phone": "0987654321",
-      "email": "",
-      "program": "State Level Open Taekwondo Championship 2026",
-      "message": "",
-      "utrNumber": ""
-    },
-    {
-      "id": "enq_1786556062035",
-      "status": "New",
-      "date": "2026-08-12",
-      "studentName": "jbekud",
-      "age": "10",
-      "parentName": "jbee",
-      "phone": "0987654321",
-      "email": "",
-      "program": "State Level Open Taekwondo Championship 2026",
-      "message": "",
-      "utrNumber": ""
-    },
-    {
-      "id": "enq1",
-      "studentName": "Aarav Sharma",
-      "age": "10",
-      "parentName": "Vikram Sharma",
-      "phone": "+91 98123 45678",
-      "email": "vikram@example.com",
-      "program": "Kids Taekwondo",
-      "message": "Looking for beginner trial classes for my son.",
-      "status": "Approved",
-      "date": "2026-08-08"
-    }
-  ],
+  "enquiries": [],
   "adminAuth": {
     "username": "adminnn",
     "passwordHash": "aadminn"
   },
-  "students": [
-    {
-      "id": "STU1001",
-      "studentName": "Aarav Sharma",
-      "parentName": "Vikram Sharma",
-      "phone": "9812345678",
-      "password": "password123",
-      "program": "Kids Taekwondo",
-      "belt": "Yellow Belt",
-      "monthlyFee": "₹1,000",
-      "dueDay": 5,
-      "joiningDate": "2026-01-10",
-      "status": "Active"
-    },
-    {
-      "id": "STU1002",
-      "studentName": "Test Student",
-      "parentName": "Test Parent",
-      "phone": "9970509127",
-      "password": "password123",
-      "program": "Kids Taekwondo",
-      "belt": "White Belt",
-      "monthlyFee": "₹1,000",
-      "dueDay": 5,
-      "joiningDate": "2026-08-10",
-      "status": "Active"
-    },
-    {
-      "id": "STU1003",
-      "studentName": "rohn",
-      "parentName": "jdbc",
-      "phone": "0987654321",
-      "password": "samm",
-      "program": "Kids Taekwondo",
-      "belt": "White Belt",
-      "monthlyFee": "₹1,000",
-      "dueDay": 5,
-      "joiningDate": "2026-08-11",
-      "status": "Active"
-    },
-    {
-      "id": "STU1004",
-      "studentName": "dfvr",
-      "parentName": "rvc",
-      "phone": "09876543265",
-      "password": "samm",
-      "program": "Kids Taekwondo",
-      "belt": "White Belt",
-      "monthlyFee": "₹1,000",
-      "dueDay": 5,
-      "joiningDate": "2026-08-11",
-      "status": "Active"
-    },
-    {
-      "id": "STU1005",
-      "studentName": "hvut",
-      "parentName": "yf75s",
-      "phone": "0987654322",
-      "password": "samm",
-      "program": "Kids Taekwondo",
-      "belt": "White Belt",
-      "monthlyFee": "₹1,000",
-      "dueDay": 5,
-      "joiningDate": "2026-08-11",
-      "status": "Active"
-    },
-    {
-      "id": "STU1006",
-      "studentName": "Aarav Mehta",
-      "parentName": "Sanjay Mehta",
-      "phone": "9876543210",
-      "password": "password123",
-      "program": "Kids Taekwondo",
-      "belt": "White Belt",
-      "monthlyFee": "₹1,000",
-      "dueDay": 5,
-      "joiningDate": "2026-08-11",
-      "status": "Active"
-    },
-    {
-      "id": "STU1007",
-      "studentName": "jvyh",
-      "parentName": ",jbu",
-      "phone": "5648432576",
-      "password": "samm",
-      "program": "Kids Taekwondo",
-      "dob": "2022-03-13",
-      "age": "6",
-      "photoUrl": "/uploads/1786443621040-402247416.png",
-      "birthCertUrl": "",
-      "aadharUrl": "",
-      "belt": "White Belt",
-      "monthlyFee": "₹1,000",
-      "dueDay": 5,
-      "joiningDate": "2026-08-11",
-      "status": "Active"
-    }
-  ],
-  "studentPayments": [
-    {
-      "id": "pay_1786443630513",
-      "studentId": "STU1007",
-      "studentName": "jvyh",
-      "month": "August 2026",
-      "amount": "₹1,000",
-      "utrNumber": "098765432112",
-      "paymentDate": "2026-08-11",
-      "status": "Paid"
-    },
-    {
-      "id": "pay_1786422703438",
-      "studentId": "STU1003",
-      "studentName": "rohn",
-      "month": "August 2026",
-      "amount": "₹1,000",
-      "utrNumber": "DIRECT_CASH",
-      "paymentDate": "2026-08-11",
-      "status": "Paid"
-    },
-    {
-      "id": "pay_1786422528042",
-      "studentId": "STU1002",
-      "studentName": "Test Student",
-      "month": "August 2026",
-      "amount": "₹1,000",
-      "utrNumber": "DIRECT_CASH",
-      "paymentDate": "2026-08-11",
-      "status": "Paid"
-    },
-    {
-      "id": "pay_1786422071003",
-      "studentId": "STU1006",
-      "studentName": "Aarav Mehta",
-      "month": "August 2026",
-      "amount": "₹1,000",
-      "utrNumber": "123456789098",
-      "paymentDate": "2026-08-11",
-      "status": "Paid"
-    },
-    {
-      "id": "pay_1786421589710",
-      "studentId": "STU1005",
-      "studentName": "hvut",
-      "month": "August 2026",
-      "amount": "₹1,000",
-      "utrNumber": "123456789065",
-      "paymentDate": "2026-08-11",
-      "status": "Paid"
-    },
-    {
-      "id": "pay_1786421215870",
-      "studentId": "STU1004",
-      "studentName": "dfvr",
-      "month": "August 2026",
-      "amount": "₹1,000",
-      "utrNumber": "123456789087",
-      "paymentDate": "2026-08-11",
-      "status": "Paid"
-    },
-    {
-      "id": "pay_1001",
-      "studentId": "STU1001",
-      "studentName": "Aarav Sharma",
-      "month": "August 2026",
-      "amount": "₹1,000",
-      "utrNumber": "987654321012",
-      "paymentDate": "2026-08-05",
-      "status": "Paid"
-    }
-  ],
+  "students": [],
+  "studentPayments": [],
   "payment": {
     "isEnabled": true,
-    "accountName": "TAEKWONDO ACADEMY",
+    "accountName": "INVICTUS WARRIOR TAEKWONDO ACADEMY",
     "upiId": "",
     "qrCodeImage": "",
     "paymentNote": "Please mention student name and program while making payment.",
     "bankDetails": {
-      "accountHolder": "TAEKWONDO ACADEMY",
+      "accountHolder": "INVICTUS WARRIOR TAEKWONDO ACADEMY",
       "accountNumber": "123456789012",
       "ifscCode": "BANK0001234",
       "bankName": "HDFC Bank"
@@ -626,31 +423,58 @@ const defaultData = {
   }
 };
 
-function readDb() {
-  if (!fs.existsSync(DB_FILE)) {
-    fs.writeFileSync(DB_FILE, JSON.stringify(defaultData, null, 2));
-    return defaultData;
+let cachedData = null;
+let collection = null;
+let client = null;
+
+export async function initDB() {
+  if (!MONGODB_URI) {
+    console.error('MONGODB_URI is not set. Falling back to in-memory data only —');
+    console.error('changes will NOT be saved permanently. Set MONGODB_URI to fix this.');
+    cachedData = structuredClone(defaultData);
+    return;
   }
+
   try {
-    const raw = fs.readFileSync(DB_FILE, 'utf8');
-    const parsed = JSON.parse(raw);
-    return { ...defaultData, ...parsed };
+    client = new MongoClient(MONGODB_URI);
+    await client.connect();
+    const db = client.db(DB_NAME);
+    collection = db.collection(COLLECTION_NAME);
+
+    const existing = await collection.findOne({ _id: DOC_ID });
+    if (existing) {
+      const { _id, ...rest } = existing;
+      cachedData = { ...structuredClone(defaultData), ...rest };
+    } else {
+      cachedData = structuredClone(defaultData);
+      await collection.insertOne({ _id: DOC_ID, ...cachedData });
+      console.log('No existing data found in MongoDB — seeded with defaults.');
+    }
+    console.log('Connected to MongoDB Atlas. Data will persist permanently.');
   } catch (err) {
-    console.error("Error reading database file, resetting to default:", err);
-    return defaultData;
+    console.error('Could not connect to MongoDB:', err.message);
+    console.error('Falling back to in-memory data — changes will NOT be saved permanently.');
+    cachedData = structuredClone(defaultData);
   }
 }
 
-function writeDb(data) {
-  fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+function persist() {
+  if (!collection) return; // no DB connection — nothing to persist to
+  collection
+    .replaceOne({ _id: DOC_ID }, { _id: DOC_ID, ...cachedData }, { upsert: true })
+    .catch((err) => console.error('Failed to save to MongoDB:', err.message));
 }
 
+// Same synchronous-looking interface as before, so none of the existing
+// routes in server.js need to change. Reads are instant (in-memory
+// cache); writes update the cache immediately AND persist to MongoDB
+// in the background.
 export const db = {
-  get: () => readDb(),
+  get: () => cachedData,
   update: (updaterFn) => {
-    const current = readDb();
-    const updated = updaterFn(current);
-    writeDb(updated);
+    const updated = updaterFn(cachedData);
+    cachedData = updated;
+    persist();
     return updated;
   }
 };
