@@ -1,25 +1,19 @@
 const fs = require('fs');
 const path = require('path');
 
-const realDbPath = 'C:/Users/Sameer/d-taekwondo-academy (1)/d-taekwondo-academy/server/data/db.json';
-const scratchDbPath = 'c:/Users/Sameer/.gemini/antigravity/scratch/d-taekwondo-academy/server/data/db.json';
-const dbJsPath = 'c:/Users/Sameer/.gemini/antigravity/scratch/d-taekwondo-academy/server/db.js';
+const dbJsonPath = path.join(__dirname, 'server', 'data', 'db.json');
+const dbJsPath = path.join(__dirname, 'server', 'db.js');
 
-const realDb = JSON.parse(fs.readFileSync(realDbPath, 'utf8'));
-const scratchDb = JSON.parse(fs.readFileSync(scratchDbPath, 'utf8'));
+if (fs.existsSync(dbJsonPath)) {
+  const currentDb = JSON.parse(fs.readFileSync(dbJsonPath, 'utf8'));
+  console.log("Found db.json at:", dbJsonPath);
 
-// The only new things in scratchDb were events with fees and new enquiries
-realDb.events = scratchDb.events;
-realDb.enquiries = scratchDb.enquiries;
-
-// Save db.json
-fs.writeFileSync(scratchDbPath, JSON.stringify(realDb, null, 2));
-console.log("Updated db.json");
-
-// Now update db.js to match realDb
-let dbJsContent = fs.readFileSync(dbJsPath, 'utf8');
-const defaultDataRegex = /const defaultData = \{[\s\S]*?\};\n\nfunction readDb/m;
-const newDefaultData = `const defaultData = ${JSON.stringify(realDb, null, 2)};\n\nfunction readDb`;
-dbJsContent = dbJsContent.replace(defaultDataRegex, newDefaultData);
-fs.writeFileSync(dbJsPath, dbJsContent);
-console.log("Updated db.js with real data");
+  if (fs.existsSync(dbJsPath)) {
+    let dbJsContent = fs.readFileSync(dbJsPath, 'utf8');
+    const defaultDataRegex = /const defaultData = \{[\s\S]*?\};\n\nfunction readDb/m;
+    const newDefaultData = `const defaultData = ${JSON.stringify(currentDb, null, 2)};\n\nfunction readDb`;
+    dbJsContent = dbJsContent.replace(defaultDataRegex, newDefaultData);
+    fs.writeFileSync(dbJsPath, dbJsContent);
+    console.log("Updated db.js with current db.json data");
+  }
+}

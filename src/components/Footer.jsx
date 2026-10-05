@@ -87,7 +87,7 @@ export default function Footer({ setActivePage, onOpenJoinModal, settings }) {
             </div>
             <div className="contact-item">
               <Mail size={18} className="icon-red" />
-              <a href={`mailto:${settings?.email}`}>{settings?.email || "info@dtaekwondoacademy.com"}</a>
+              <a href={`mailto:${settings?.email}`}>{settings?.email || "invictuswarriortkd@gmail.com"}</a>
             </div>
           </div>
           <button onClick={onOpenJoinModal} className="btn btn-primary-red mt-4 w-full">
@@ -99,7 +99,7 @@ export default function Footer({ setActivePage, onOpenJoinModal, settings }) {
       {/* Footer Bottom */}
       <div className="footer-bottom">
         <div className="container footer-bottom-container">
-          <p>© {new Date().getFullYear()} {settings?.academyName || "Taekwondo Academy"}. Designed & Developed by <strong style={{ color: '#ffffff' }}>Sameer</strong>. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} {settings?.academyName || "Invictus Warrior Taekwondo Academy"}. All Rights Reserved.</p>
           <div className="footer-bottom-links" style={{ display: 'flex', gap: '16px' }}>
             <button onClick={() => handleNavClick('payment')}>Pay Online / UTR</button>
             <button onClick={() => handleNavClick('student')}>Student Portal</button>

@@ -48,24 +48,26 @@ export default function App() {
   const [lightboxData, setLightboxData] = useState(null); // { image, list, index }
 
   // Admin Auth state
-  const [adminToken, setAdminToken] = useState(localStorage.getItem('d_tkd_admin_token') || '');
+  const [adminToken, setAdminToken] = useState(localStorage.getItem('invictus_admin_token') || localStorage.getItem('d_tkd_admin_token') || '');
 
   // Student Auth state
-  const [studentToken, setStudentToken] = useState(localStorage.getItem('d_tkd_student_token') || '');
+  const [studentToken, setStudentToken] = useState(localStorage.getItem('invictus_student_token') || localStorage.getItem('d_tkd_student_token') || '');
   const [studentData, setStudentData] = useState(() => {
-    const saved = localStorage.getItem('d_tkd_student_data');
+    const saved = localStorage.getItem('invictus_student_data') || localStorage.getItem('d_tkd_student_data');
     return saved ? JSON.parse(saved) : null;
   });
 
   const handleStudentLoginSuccess = (student, token) => {
-    localStorage.setItem('d_tkd_student_token', token);
-    localStorage.setItem('d_tkd_student_data', JSON.stringify(student));
+    localStorage.setItem('invictus_student_token', token);
+    localStorage.setItem('invictus_student_data', JSON.stringify(student));
     setStudentToken(token);
     setStudentData(student);
     setActivePage('student');
   };
 
   const handleStudentLogout = () => {
+    localStorage.removeItem('invictus_student_token');
+    localStorage.removeItem('invictus_student_data');
     localStorage.removeItem('d_tkd_student_token');
     localStorage.removeItem('d_tkd_student_data');
     setStudentToken('');
@@ -145,11 +147,12 @@ export default function App() {
   };
 
   const handleLoginSuccess = (token) => {
-    localStorage.setItem('d_tkd_admin_token', token);
+    localStorage.setItem('invictus_admin_token', token);
     setAdminToken(token);
   };
 
   const handleLogout = () => {
+    localStorage.removeItem('invictus_admin_token');
     localStorage.removeItem('d_tkd_admin_token');
     setAdminToken('');
     setActivePage('home');
