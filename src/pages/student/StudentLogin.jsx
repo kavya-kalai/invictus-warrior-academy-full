@@ -16,8 +16,8 @@ export default function StudentLogin({ onLoginSuccess, programs = [], fees = [],
   const [error, setError] = useState('');
 
   // Login State
-  const [phoneOrId, setPhoneOrId] = useState('9812345678');
-  const [password, setPassword] = useState('password123');
+  const [phoneOrId, setPhoneOrId] = useState('');
+  const [password, setPassword] = useState('');
 
   // New Kids Registration State
   const [regData, setRegData] = useState({
@@ -291,14 +291,6 @@ export default function StudentLogin({ onLoginSuccess, programs = [], fees = [],
             >
               {loading ? "LOGGING IN..." : "LOG IN TO STUDENT PORTAL →"}
             </button>
-
-            {/* Quick Demo Credentials Banner */}
-            <div style={{ marginTop: '24px', padding: '14px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0', fontSize: '0.82rem', color: '#475569' }}>
-              <div style={{ fontWeight: 'bold', color: '#0f172a', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <CheckCircle size={14} color="#16a34a" /> Demo Student Login:
-              </div>
-              <div>Mobile / ID: <strong style={{ fontFamily: 'monospace' }}>9812345678</strong> | Password: <strong style={{ fontFamily: 'monospace' }}>password123</strong></div>
-            </div>
           </form>
         ) : (
           <form onSubmit={handleRegisterSubmit}>

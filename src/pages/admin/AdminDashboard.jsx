@@ -2084,25 +2084,39 @@ export default function AdminDashboard({ onLogout, onRefreshPublicData }) {
                 <>
                   <div className="form-group">
                     <label>Program Name</label>
-                    <input type="text" value={editingItem.name} onChange={(e) => setEditingItem({ ...editingItem, name: e.target.value })} required className="form-control" />
+                    <input type="text" value={editingItem.name || ''} onChange={(e) => setEditingItem({ ...editingItem, name: e.target.value })} required className="form-control" />
                   </div>
                   <div className="form-group">
                     <label>Description</label>
-                    <textarea value={editingItem.description} onChange={(e) => setEditingItem({ ...editingItem, description: e.target.value })} required className="form-control" rows="3"></textarea>
+                    <textarea value={editingItem.description || ''} onChange={(e) => setEditingItem({ ...editingItem, description: e.target.value })} required className="form-control" rows="3"></textarea>
                   </div>
                   <div className="grid grid-cols-2 gap-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div className="form-group">
                       <label>Age Group</label>
-                      <input type="text" value={editingItem.ageGroup} onChange={(e) => setEditingItem({ ...editingItem, ageGroup: e.target.value })} className="form-control" />
+                      <input type="text" value={editingItem.ageGroup || ''} onChange={(e) => setEditingItem({ ...editingItem, ageGroup: e.target.value })} className="form-control" placeholder="e.g. Ages 5-11" />
                     </div>
                     <div className="form-group">
                       <label>Fee</label>
-                      <input type="text" value={editingItem.fee} onChange={(e) => setEditingItem({ ...editingItem, fee: e.target.value })} className="form-control" />
+                      <input type="text" value={editingItem.fee || ''} onChange={(e) => setEditingItem({ ...editingItem, fee: e.target.value })} className="form-control" placeholder="e.g. ₹1,500 / month" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
+                    <div className="form-group">
+                      <label>Training Days</label>
+                      <input type="text" value={editingItem.days || ''} onChange={(e) => setEditingItem({ ...editingItem, days: e.target.value })} className="form-control" placeholder="e.g. Mon, Wed, Fri" />
+                    </div>
+                    <div className="form-group">
+                      <label>Class Timing</label>
+                      <input type="text" value={editingItem.time || ''} onChange={(e) => setEditingItem({ ...editingItem, time: e.target.value })} className="form-control" placeholder="e.g. 5:00 PM - 6:30 PM" />
+                    </div>
+                    <div className="form-group">
+                      <label>Duration</label>
+                      <input type="text" value={editingItem.duration || ''} onChange={(e) => setEditingItem({ ...editingItem, duration: e.target.value })} className="form-control" placeholder="e.g. 60 mins" />
                     </div>
                   </div>
                   <div className="form-group">
                     <label>Image URL</label>
-                    <input type="text" value={editingItem.image} onChange={(e) => setEditingItem({ ...editingItem, image: e.target.value })} className="form-control" />
+                    <input type="text" value={editingItem.image || ''} onChange={(e) => setEditingItem({ ...editingItem, image: e.target.value })} className="form-control" />
                     <input type="file" onChange={async (e) => { if (e.target.files[0]) { const url = await handleFileUpload(e.target.files[0]); setEditingItem({ ...editingItem, image: url }); } }} className="form-control mt-2" />
                   </div>
                 </>
@@ -2113,25 +2127,29 @@ export default function AdminDashboard({ onLogout, onRefreshPublicData }) {
                 <>
                   <div className="form-group">
                     <label>Coach Name</label>
-                    <input type="text" value={editingItem.name} onChange={(e) => setEditingItem({ ...editingItem, name: e.target.value })} required className="form-control" />
+                    <input type="text" value={editingItem.name || ''} onChange={(e) => setEditingItem({ ...editingItem, name: e.target.value })} required className="form-control" />
                   </div>
-                  <div className="grid grid-cols-2 gap-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                  <div className="grid grid-cols-3 gap-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
                     <div className="form-group">
                       <label>Position</label>
-                      <input type="text" value={editingItem.position} onChange={(e) => setEditingItem({ ...editingItem, position: e.target.value })} className="form-control" />
+                      <input type="text" value={editingItem.position || ''} onChange={(e) => setEditingItem({ ...editingItem, position: e.target.value })} className="form-control" placeholder="e.g. Head Coach / Master" />
                     </div>
                     <div className="form-group">
                       <label>Belt / Dan Rank</label>
-                      <input type="text" value={editingItem.beltDan} onChange={(e) => setEditingItem({ ...editingItem, beltDan: e.target.value })} className="form-control" />
+                      <input type="text" value={editingItem.beltDan || ''} onChange={(e) => setEditingItem({ ...editingItem, beltDan: e.target.value })} className="form-control" placeholder="e.g. 5th Dan Black Belt" />
+                    </div>
+                    <div className="form-group">
+                      <label>Years of Experience</label>
+                      <input type="text" value={editingItem.experience || editingItem.yearsExperience || ''} onChange={(e) => setEditingItem({ ...editingItem, experience: e.target.value, yearsExperience: e.target.value })} className="form-control" placeholder="e.g. 10+ Years" />
                     </div>
                   </div>
                   <div className="form-group">
                     <label>Biography</label>
-                    <textarea value={editingItem.bio} onChange={(e) => setEditingItem({ ...editingItem, bio: e.target.value })} className="form-control" rows="3"></textarea>
+                    <textarea value={editingItem.bio || ''} onChange={(e) => setEditingItem({ ...editingItem, bio: e.target.value })} className="form-control" rows="3"></textarea>
                   </div>
                   <div className="form-group">
                     <label>Photo URL</label>
-                    <input type="text" value={editingItem.photo} onChange={(e) => setEditingItem({ ...editingItem, photo: e.target.value })} className="form-control" />
+                    <input type="text" value={editingItem.photo || ''} onChange={(e) => setEditingItem({ ...editingItem, photo: e.target.value })} className="form-control" />
                     <input type="file" onChange={async (e) => { if (e.target.files[0]) { const url = await handleFileUpload(e.target.files[0]); setEditingItem({ ...editingItem, photo: url }); } }} className="form-control mt-2" />
                   </div>
                 </>
