@@ -1,7 +1,8 @@
 {
   "name": "invictus-warrior-academy",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Full-stack web application, student portal, and CMS management system for Invictus Warrior Taekwondo Academy (Bangalore & Pondicherry).",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +10,25 @@
     "start": "node server/server.js",
     "build": "vite build",
     "lint": "oxlint",
+    "check": "oxlint && vite build",
     "preview": "vite preview"
+  },
+  "keywords": [
+    "taekwondo",
+    "martial-arts",
+    "react",
+    "vite",
+    "express",
+    "mongodb",
+    "student-portal",
+    "academy-management",
+    "cms"
+  ],
+  "author": "Kavya Kalai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kavya-kalai/invictus-warrior-academy-full.git"
   },
   "dependencies": {
     "cors": "^2.8.6",
